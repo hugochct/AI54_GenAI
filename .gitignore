@@ -1,1 +1,13 @@
 .vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local data and cache
+data/
+cache/
