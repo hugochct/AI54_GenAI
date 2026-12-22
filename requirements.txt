@@ -2,12 +2,13 @@
 
 torch==2.6.0+cu126
 torchvision==0.21.0+cu126
-diffusers
-transformers
+diffusers==0.35.2
+transformers==4.55.4
 accelerate
-peft
+peft==0.17.1
 kagglehub
 safetensors
 Pillow
 tqdm
 numpy
+wandb

@@ -8,11 +8,11 @@ from collections import Counter
 
 from PIL import Image, ImageDraw
 
-from lora_icons50 import lire_dataset, lire_image
+from lora_icons50 import load_raw_dataset, prepare_image
 
 
 def analyze_dataset(data=None):
-    images = sorted(lire_dataset(data))
+    images = sorted(load_raw_dataset(data))
 
     output = Path("results/dataset_analysis")
     output.mkdir(parents=True, exist_ok=True)
@@ -133,7 +133,7 @@ def save_sample_grid(samples, output_path):
     draw = ImageDraw.Draw(grid)
 
     for index, sample in enumerate(samples):
-        image = lire_image(
+        image = prepare_image(
             Path(sample["path"])
         ).resize((size, size))
 

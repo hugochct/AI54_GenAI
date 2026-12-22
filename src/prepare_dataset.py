@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from lora_icons50 import lire_dataset, lire_image
+from lora_icons50 import load_raw_dataset, prepare_image
 
 
 SEED = 42
@@ -211,7 +211,7 @@ def prepare_split(records, output):
 
             path, category, provider, variant, concept = record
 
-            image = lire_image(path)
+            image = prepare_image(path)
             colors = detect_colors(path)
 
             caption = build_caption(
@@ -264,7 +264,7 @@ def main():
             "Choose a new output directory."
         )
 
-    images = lire_dataset(args.data)
+    images = load_raw_dataset(args.data)
 
     train, validation = split_dataset(images)
 
